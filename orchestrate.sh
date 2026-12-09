@@ -23,6 +23,7 @@ JENKINS_USER="$("${SCRIPT_FOLDER}/utils/local_config.sh" "get_var" "user" "jenki
 JENKINS_PW="$("${SCRIPT_FOLDER}/utils/local_config.sh" "get_var" "pw" "jenkins_login")"
 INFOCENTER_JENKINS_JOB="simrel.create_and_publish_infocenter_pipeline"
 NAMESPACE="infocenter"
+PLATFORM_VERSION=""
 
 
 # Parameters:
@@ -201,6 +202,9 @@ commit_changes() {
 adapt_nginx() {
   echo
   echo "Adapt nginx config in puppet..."
+  if [[ -z "${PLATFORM_VERSION}" ]]; then
+    read -rp "    Platform version (e.g. 4.37): " PLATFORM_VERSION
+  fi
   #Adapt nginx config in puppet (ssh://<username>@foundation.eclipse.org:29418/puppet/modules):
   #/modules/nginx/files/etc/nginx/conf.d/help.eclipse.org.common
   echo "  - add new location to /modules/nginx/files/etc/nginx/conf.d/help.eclipse.org.common:"
