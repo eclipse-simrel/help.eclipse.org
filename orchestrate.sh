@@ -108,19 +108,15 @@ create_infocenter() {
   local values_file="values-${RELEASE_NAME}.yaml"
 
   pushd "${SCRIPT_FOLDER}/charts/infocenter" > /dev/null
-  # skip creation if it exists already
-  #TODO: always create fresh to update SHA256
-  if [[ -f "${values_file}" ]]; then
-    echo "${values_file} already exists, skipping creation..."
-  else
-    if [[ -z "${SHA_256}" ]]; then
-      echo "${SHA_256} is empty! Please set it manually:"
-      # create info center
-      read -rp "    sha256: " SHA_256
-      #TODO: remove the "sha256:" prefix automatically
-    fi
-    echo "Creating values file..."
-    cat <<EOF >> "${values_file}"
+  # always recreate values file to update SHA256 in case it has changed
+  if [[ -z "${SHA_256}" ]]; then
+    echo "${SHA_256} is empty! Please set it manually:"
+    # create info center
+    read -rp "    sha256: " SHA_256
+    #TODO: remove the "sha256:" prefix automatically
+  fi
+  echo "Creating values file..."
+  cat <<EOF >> "${values_file}"
 # Default values for infocenter.
 namespace: ${NAMESPACE}
 infocenterVersion: ${RELEASE_NAME}
@@ -141,7 +137,6 @@ route:
 
 affinity: {}
 EOF
-  fi
   popd > /dev/null
 }
 
