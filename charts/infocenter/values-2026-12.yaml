@@ -1,12 +1,12 @@
 # Default values for infocenter.
 namespace: infocenter
-infocenterVersion: 2024-12
+infocenterVersion: 2026-12
 replicaCount: 1
 
 image:
   repository: eclipsecbi/eclipse-infocenter
   pullPolicy: IfNotPresent
-  tag: "2024-12@sha256:d3b42878a9539d66957773dd1fb67dca0e97f7e5c167dc482cc9b4b8efc3cb29"
+  tag: "2026-12@sha256:a5a60f87a478b70864247420abf4cbc6a6b7d75bcebb15694683185e601b5c5d"
 
 service:
   type: ClusterIP
